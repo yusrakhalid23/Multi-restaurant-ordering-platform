@@ -1,0 +1,61 @@
+{% extends 'Restaurant_App/template/base.html' %}
+{% block content %}
+<!-- Form Start -->
+<section style="background-image: url(/static/Restaurant_CSS/img/peakpx\ \(6\).jpg); background-position: cover;">
+  <main style="min-height: 100vh;background-color: #ff9d0048!important;">
+  <div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+      <div class="col-lg-2"></div>
+        <div class="col-lg-8">
+            <div class="bg-secondary h-100 p-4" style="box-shadow: 0 0.5rem 1.2rem rgba(160, 131, 131, 0.822);  border-radius: 15px 30px;">
+              <h1 class="mb-4" style="text-align: center; color:#ff6a00bb; font-size: 30px; font-family:cursive; background: linear-gradient(50deg, #fb3c00, #ffb800); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Update Food Item </h1>
+              <h2 style=" color:rgb(116, 116, 116); font-size: 18px; font-family: 'Bad Script'; margin-bottom: 5%; text-align:center;"> .... You Can Update Your Food Items Here ....</h2>
+              <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="text" value="{{food_item.rest_fk_id}}" hidden name="rest_fk_id" class="form-control">
+                  <div class="mb-3">
+                      <label class="form-label">Item Name</label>
+                      <input type="text" value="{{food_item.food_item_name}}"  name="food_item_name" class="form-control">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" name="food_item_desc" placeholder="Food Item Description here ..."
+                    style="height: 100px;">{{food_item.food_item_desc}}</textarea>
+                  </div>
+                <div class="mb-3">
+                  <select class="form-select" name="food_cat_fk">
+                      <option selected>Select Category</option>
+                      {% for cat in cat  %}
+                      <option value="{{cat.food_cat_id}}">{{cat.food_cat}}</option>
+                      {% endfor %}
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <select class="form-select" name="food_item_avaliblity">
+                      <option selected>Select Availiblty</option>
+                      <option value="True">Yes</option>
+                      <option value="False">No</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Price</label>
+                  <input type="number" name="food_item_price" value="{{food_item.food_item_price}}" class="form-control">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Discounted Price</label>
+                  <input type="number" name="food_item_discount_price" value="{{food_item.food_item_discount_price}}" class="form-control">
+                </div>
+              <div class="mb-3">
+                <label class="form-label">Choose Food Image File</label>
+                <input class="form-control bg-dark" type="file" name="food_img" id="formFile">
+              </div>
+                  <button type="submit" class="btn btn-primary">Submit</button>
+                  <a href="{% url 'food_item_list' %}" type="submit" class="btn btn-light">Cancel</a>
+              </form>
+          </div>
+      </div>
+    </div>
+</div>
+</main>
+</section>
+{% endblock %}

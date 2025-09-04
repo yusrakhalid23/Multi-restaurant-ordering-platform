@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Foodie Admin</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="/static/Admin_CSS/vendors/feather/feather.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Arizonia&family=Bad+Script&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Arizonia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/Admin_CSS/vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="/static/Admin_CSS/vendors/css/vendor.bundle.base.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="/static/Admin_CSS/vendors/datatables.net-bs4/dataTables.bootstrap4.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link rel="stylesheet" href="/static/Admin_CSS/vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" type="text/css" href="/static/Admin_CSS/js/select.dataTables.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&display=swap" rel="stylesheet">
+  <!-- End plugin css for this page -->
+  <!-- admin profile for this page -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <!-- End admin profile css  -->  
+  <!-- inject:css -->
+  <link rel="stylesheet" href="/static/Admin_CSS/css/vertical-layout-light/style.css">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="/static/Admin_CSS/images/preview.png" />
+</head>
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+    <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row ">
+      <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center" style="padding-right: 15px;">
+        <a class="navbar-brand brand-logo mr-5" href="{% url 'home' %}" ><h2 class="text-primary m-0" style="background: linear-gradient(50deg, #fb3c00, #ffb800); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight:bold; text-align: center;"><span class="fa fa-utensils text-gradient"></span> Foodie</h2></a>
+        <a class="navbar-brand brand-logo-mini" href="index.html" style="margin-left: 0px;"><h2 class="text-primary m-0" style="background: linear-gradient(50deg, #fb3c00, #ffb800); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight:bold; text-align: center;"> <span class="fa fa-utensils text-gradient"></span></h2></a>
+      </div>
+      <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+        <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+          <span class="icon-menu" style="color: #ff6900;"></span>
+        </button>
+        <ul class="navbar-nav mr-lg-2">
+          <li class="nav-item nav-search d-none d-lg-block">
+            <div class="input-group">
+              <div class="input-group-prepend hover-cursor" id="navbar-search-icon">
+                <span class="input-group-text" id="search">
+                  <i class="icon-search" style="color: #ff6900;"></i>
+                </span>
+              </div>
+              <input type="text" class="form-control" id="navbar-search-input" placeholder="Search now" aria-label="search" aria-describedby="search">
+            </div>
+          </li>
+        </ul>
+        <ul class="navbar-nav navbar-nav-right">          
+          <li class="nav-item nav-profile dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+              <img src="/static/Admin_CSS/images/faces/user_basic_avatar.png" alt="profile" style=" box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.137);background-color:#f87313;"/>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
+              <a class="dropdown-item" href="{% url 'admin_profile' %}">
+                <i class="ti-settings" style="color: #ff6900;"></i>
+                Profile
+              </a>
+              <a class="dropdown-item" href="{% url 'admin_change_password' %}">
+                <i class="ti-settings" style="color: #ff6900;"></i>
+                Change Password
+              </a>
+              <a class="dropdown-item" href="{% url 'admin_signout' %}">
+                <i class="ti-power-off" style="color: #ff6900;"></i>
+                Logout
+              </a>
+            </div>
+          </li>
+        </ul>
+        <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+          <span class="icon-menu"></span>
+        </button>
+      </div>
+    </nav>
+    <!-- partial -->
+    <div class="container-fluid page-body-wrapper">
+      <!-- partial:partials/_settings-panel.html -->
+      <div class="theme-setting-wrapper">
+        <div id="settings-trigger"><i class="ti-settings"></i></div>
+        <div id="theme-settings" class="settings-panel">
+          <i class="settings-close ti-close"></i>
+          <p class="settings-heading">SIDEBAR SKINS</p>
+          <div class="sidebar-bg-options selected" id="sidebar-light-theme"><div class="img-ss rounded-circle bg-light border mr-3"></div>Light</div>
+          <div class="sidebar-bg-options" id="sidebar-dark-theme"><div class="img-ss rounded-circle bg-dark border mr-3"></div>Dark</div>
+          <p class="settings-heading mt-2">HEADER SKINS</p>
+          <div class="color-tiles mx-0 px-4">
+            <div class="tiles success"></div>
+            <div class="tiles warning"></div>
+            <div class="tiles danger"></div>
+            <div class="tiles info"></div>
+            <div class="tiles dark"></div>
+            <div class="tiles default"></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- partial -->
+      <!-- partial:partials/_sidebar.html -->
+      <nav class="sidebar sidebar-offcanvas" id="sidebar">
+        <ul class="nav">
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'home' %}">
+              <i class="icon-grid menu-icon"></i>
+              <span class="menu-title">Admin Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link"  href="{% url 'food_type_list' %}" aria-controls="form-elements" >
+              <i class="icon-layout menu-icon"></i>
+              <span class="menu-title">Food Types</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'food_cat_list' %}" aria-controls="form-elements">
+              <i class="icon-columns menu-icon"></i>
+              <span class="menu-title">Food Category</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'admin_restaurants_list' %}" aria-controls="form-elements">
+              <i class="icon-columns menu-icon"></i>
+              <span class="menu-title">Restaurants</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'admin_customers_list' %}" aria-controls="form-elements">
+              <i class="icon-columns menu-icon"></i>
+              <span class="menu-title">Customers</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'admin_orders_list' %}" aria-controls="form-elements">
+              <i class="icon-columns menu-icon"></i>
+              <span class="menu-title">Orders</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <!--Header  Endddddd-->
+      <!--Content here -->
+      {% block content %}
+      {% endblock %} 
+      <!--footer here -->
+      <!-- partial:partials/_footer.html -->
+      <footer class="footer">
+        <div class="d-sm-flex justify-content-center justify-content-sm-between">
+          <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2024.  All rights reserved.</span>
+          <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center">Hand-crafted & made with <i class="ti-heart text-danger ml-1"></i></span>
+        </div>
+        <div class="d-sm-flex justify-content-center justify-content-sm-between">
+          <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Distributed by Food Ordering Website</span> 
+        </div>
+      </footer> 
+      <!-- partial -->
+    </div>
+    <!-- main-panel ends -->
+  </div>   
+  <!-- page-body-wrapper ends -->
+</div>
+<!-- container-scroller -->
+
+<!-- plugins:js -->
+
+<script src="/static/Admin_CSS/vendors/js/vendor.bundle.base.js"></script>
+<!-- endinject -->
+<!-- Plugin js for this page -->
+<script src="/static/Admin_CSS/vendors/chart.js/Chart.min.js"></script>
+{% comment %} <script src="/static/Admin_CSS/vendors/datatables.net/jquery.dataTables.js"></script>
+<script src="/static/Admin_CSS/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script> {% endcomment %}
+<script src="/static/Admin_CSS/js/dataTables.select.min.js"></script>
+
+<!-- End plugin js for this page -->
+<!-- inject:js -->
+<script src="/static/Admin_CSS/js/off-canvas.js"></script>
+<script src="/static/Admin_CSS/js/hoverable-collapse.js"></script>
+<script src="/static/Admin_CSS/js/template.js"></script>
+<script src="/static/Admin_CSS/js/settings.js"></script>
+<script src="/static/Admin_CSS/js/todolist.js"></script>
+<!-- endinject -->
+<!-- admin profile js here -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+<!-- end admin profile js here -->
+<!-- Custom js for this page-->
+<script src="/static/Admin_CSS/js/dashboard.js"></script>
+<script src="/static/Admin_CSS/js/Chart.roundedBarCharts.js"></script>
+<!-- End custom js for this page-->
+{% block js %}{% endblock js %}
+</body>
+
+</html>
+
